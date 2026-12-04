@@ -1,7 +1,7 @@
 /* =========================================================
    VISTA ESPECIAL DE FINCA (plantilla reutilizable)
    Dibuja la vista expandida de una card a partir de un objeto
-   de datos (PRIMAVERA, GUADUALES… en js/fincas-data.js).
+   de datos (PRIMAVERA, VELURIA… en js/fincas-data.js).
 
    Cada finca con `plantilla: '<id>'` usa VISTAS['<id>'].
    inicio.js llama a mount() / start() / unmount() / hide() / onEscape().
@@ -501,6 +501,14 @@ function crearVistaFinca(D) {
     detail = detailEl;
     scroller = scrollEl;
     root = detail.querySelector(`#${P}`);
+    // Si el contenedor no existe en el HTML, se crea con el id de la finca
+    if (!root) {
+      root = document.createElement('div');
+      root.className = 'pv';
+      root.id = P;
+      root.hidden = true;
+      scroller.appendChild(root);
+    }
 
     if (!built) {
       root.innerHTML = template(finca);
@@ -567,8 +575,9 @@ function crearVistaFinca(D) {
   return { mount, start, unmount, hide, onEscape };
 }
 
-/* Una vista por cada finca que tenga datos propios */
-const VISTAS = {
-  primavera: crearVistaFinca(PRIMAVERA),
-  guaduales: crearVistaFinca(GUADUALES),
-};
+/* Una vista por cada finca que tenga datos propios.
+   La clave es el id de cada objeto (ID_NAME_* en fincas-data.js),
+   así que cambiar el nombre/id allí no requiere tocar este archivo. */
+const VISTAS = Object.fromEntries(
+  [PRIMAVERA, VELURIA].map((datos) => [datos.id, crearVistaFinca(datos)])
+);

@@ -152,7 +152,7 @@ window.addEventListener('popstate', () => closeFinca({ fromHistory: true }));
 /* ---------- Inicio ---------- */
 renderCards();
 
-// Si se entra con #primavera o #guaduales en la URL, abre esa finca
+// Si se entra con #<id de la finca> en la URL (ej. #primavera), abre esa finca
 const inicial = FINCAS.find((f) => `#${f.id}` === location.hash);
 if (inicial) {
   history.replaceState(null, '', location.pathname);
