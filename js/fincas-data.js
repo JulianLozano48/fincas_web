@@ -40,7 +40,7 @@ const FINCAS = [
     nombre: NAME_F2,
     etiqueta: 'Salón de eventos campestre - Rozo. Valle del cauca',
     lema: 'Espacio diseñado para celebraciones, reuniones, eventos y mas.',
-    fondo: 'img/Pasoancho/P (20).jpeg',
+    fondo: 'img/Pasoancho/pas-fondo.jpg',
     posicion: 'center 60%',
     oscurecer: 0.2,
     color: '#4f8ca3',
@@ -48,30 +48,60 @@ const FINCAS = [
   },
 ];
 
+
+/* =========================================================
+crearConfigImagenes · Genera las rutas de las fotos de una finca.
+  carpeta -> carpeta dentro de img/ (respeta mayúsculas).
+  prefijo -> inicio del nombre de cada archivo (prim, pas...).
+  ext     -> extensión de los archivos (jpg, jpeg...).
+Ej: crearConfigImagenes('Pasoancho', 'pas', 'jpg').CARRUS(1)
+    -> img/Pasoancho/pas-carrus (1).jpg
+========================================================= */
+const crearConfigImagenes = (carpeta, prefijo, ext = 'jpg') => {
+  const PATH_IMG = new URL(`img/${carpeta}/`, document.baseURI).href;
+  const foto = (seccion) => (n) => `${PATH_IMG}${prefijo}-${seccion} (${n}).${ext}`;
+
+  return {
+    PATH: PATH_IMG,
+    CARRUS: foto('carrus'),
+    KNOW_US: foto('know-us'),
+    SPACES: foto('space'),
+    EXPERIENCES: foto('exp'),
+    SERVICES: foto('serv'),
+    SERV_EST_PP: foto('est-pp'),
+    SERV_EST_SP: foto('est-sp'),
+    SERV_EST_ESTAD: foto('est-estad'),
+    PASADIA: foto('pas'),
+    EVENTS: foto('event'),
+    PARTIES: foto('party'),
+  };
+};
+
 /* =========================================================
 LA PRIMAVERA · Contenido de su vista especial
 ========================================================= */
 
-const PATH_IMG_PRIM = new URL('img/Primavera/', document.baseURI).href;
 const WHATSAPP_PPAL= '573206596970';
 const MSG_WHATSAPP= 'Hola, buen día. Vengo desde su página web y me gustaría recibir más información. ¡Gracias!';
-const PRIM_CARRUS = (n) => PATH_IMG_PRIM +`prim-carrus (${n}).jpg`;
-const PRIM_KNOW_US = (n) => PATH_IMG_PRIM +`prim-know-us (${n}).jpg`;
-const PRIM_SPACES = (n) => PATH_IMG_PRIM +`prim-space (${n}).jpg`;
-const PRIM_EXP = (n) => PATH_IMG_PRIM +`prim-exp (${n}).jpg`;
-const PRIM_SERVICES = (n) => PATH_IMG_PRIM +`prim-serv (${n}).jpg`;
-const PRIM_SERV_EST_PP = (n) => PATH_IMG_PRIM +`prim-est-pp (${n}).jpg`;
-const PRIM_SERV_EST_SP = (n) => PATH_IMG_PRIM +`prim-est-sp (${n}).jpg`;
-const PRIM_SERV_EST_ESTAD = (n) => PATH_IMG_PRIM +`prim-est-estad (${n}).jpg`;
-const PRIM_PASADIA = (n) => PATH_IMG_PRIM +`prim-pas (${n}).jpg`;
-const PRIM_EVENTS = (n) => PATH_IMG_PRIM +`prim-event (${n}).jpg`;
+
+const IMG_PRIM = crearConfigImagenes('Primavera', 'prim', 'jpg');
+const PRIM_CARRUS = IMG_PRIM.CARRUS;
+const PRIM_KNOW_US = IMG_PRIM.KNOW_US;
+const PRIM_SPACES = IMG_PRIM.SPACES;
+const PRIM_EXP = IMG_PRIM.EXPERIENCES;
+const PRIM_SERVICES = IMG_PRIM.SERVICES;
+const PRIM_SERV_EST_PP = IMG_PRIM.SERV_EST_PP;
+const PRIM_SERV_EST_SP = IMG_PRIM.SERV_EST_SP;
+const PRIM_SERV_EST_ESTAD = IMG_PRIM.SERV_EST_ESTAD;
+const PRIM_PASADIA = IMG_PRIM.PASADIA;
+const PRIM_EVENTS = IMG_PRIM.EVENTS;
 
 const PRIMAVERA = {
   id: ID_NAME_F1,
   base: '',
   marca: {
     ...MARCA_F1,
-    logo: PATH_IMG_PRIM +'prim-icon.png'
+    logo: IMG_PRIM.PATH + 'prim-icon.png'
   },
   nav: { 
     about: 'Conócenos', 
@@ -213,7 +243,14 @@ VELURIA - Salón campestre para eventos
 Fotos locales en img/Pasoancho/ (respeta mayúsculas: GitHub Pages las 
 distingue)
 ========================================================= */
-const FOTO_PA = (n) => `img/Pasoancho/P (${n}).jpeg`; // atajo para las fotos numeradas
+const IMG_PAS = crearConfigImagenes('Pasoancho', 'pas', 'jpg');
+const PAS_CARRUS = IMG_PAS.CARRUS;
+const PAS_KNOW_US = IMG_PAS.KNOW_US;
+const PAS_SPACES = IMG_PAS.SPACES;
+const PAS_EXP = IMG_PAS.EXPERIENCES;
+const PAS_SERVICES = IMG_PAS.SERVICES;
+const PAS_EVENTS = IMG_PAS.EVENTS;
+const PAS_PARTIES = IMG_PAS.PARTIES;
 
 const VELURIA = {
   id: ID_NAME_F2,
@@ -238,7 +275,7 @@ const VELURIA = {
     eyebrow: 'Salón campestre para eventos',
     lema: 'Celebra tus momentos más importantes en un espacio amplio, verde y listo para eventos de toda índole.',
     boton: 'Ver eventos',
-    fotos: [FOTO_PA(18), FOTO_PA(1), FOTO_PA(16), FOTO_PA(10), FOTO_PA(19)],
+    fotos: [PAS_CARRUS(1), PAS_CARRUS(2), PAS_CARRUS(3), PAS_CARRUS(4), PAS_CARRUS(5)],
   },
 
   intro: {
@@ -253,7 +290,7 @@ const VELURIA = {
   historias: [
     {
       titulo: 'Un salón <em>para todo</em>',
-      foto: FOTO_PA(19),
+      foto: PAS_KNOW_US(1),
       texto:
         'Nuestro salón cubierto, con piso en cerámica y un gran espacio libre, se adapta a la distribución que imagines: ' +
         'mesas para un almuerzo familiar, auditorio para una capacitación o pista de baile para la fiesta. ' +
@@ -261,7 +298,7 @@ const VELURIA = {
     },
     {
       titulo: 'Naturaleza y <em>piscina</em>',
-      foto: FOTO_PA(1),
+      foto: PAS_KNOW_US(2),
       texto:
         'Alrededor del salón, la zona verde y la piscina con su colorido mural crean el ambiente ideal para que niños y ' +
         'adultos disfruten. Un entorno campestre, tranquilo y seguro que convierte cualquier reunión en una experiencia diferente.',
@@ -271,8 +308,8 @@ const VELURIA = {
   establecimiento: {
     eyebrow: 'Instalaciones',
     titulo: 'Espacios listos para <em>tu evento</em>',
-    fila1: [FOTO_PA(18), FOTO_PA(10), FOTO_PA(16), FOTO_PA(11), FOTO_PA(21), FOTO_PA(23)],
-    fila2: [FOTO_PA(19), FOTO_PA(20), FOTO_PA(22), 'img/Pasoancho/1.jpeg', FOTO_PA(12), FOTO_PA(17)],
+    fila1: [PAS_SPACES(1), PAS_SPACES(2), PAS_SPACES(3), PAS_SPACES(4), PAS_SPACES(9)],
+    fila2: [PAS_SPACES(5), PAS_SPACES(6), PAS_SPACES(7), PAS_SPACES(8), PAS_SPACES(10)],
   },
 
   experiencias: {
@@ -286,7 +323,7 @@ const VELURIA = {
     ],
     boton: 'Cotizar mi evento',
     mensaje: `Hola, quiero cotizar un evento en ${NAME_F2}. ¿Me pueden dar información?`,
-    fotos: [FOTO_PA(18), FOTO_PA(20), FOTO_PA(16)],
+    fotos: [PAS_EXP(1), PAS_EXP(2), PAS_EXP(3)],
   },
 
   servicios: {
@@ -300,23 +337,23 @@ const VELURIA = {
         id: 'sociales',
         titulo: 'Eventos sociales',
         resumen: 'Primeras comuniones, bautizos y reuniones empresariales.',
-        portada: FOTO_PA(18),
+        portada: PAS_SERVICES(1),
         descripcion:
           'Primeras comuniones, bautizos, confirmaciones, reuniones familiares, capacitaciones, integraciones y ' +
           'celebraciones de fin de año: un salón cubierto amplio y zonas al aire libre que se adaptan a cada ocasión.',
         espacios: ['Salón cubierto amplio', 'Zona verde', 'Piscina', 'Barra y cocina de apoyo', 'Asador', 'Baños damas y caballeros'],
-        fotos: [FOTO_PA(18), FOTO_PA(19), FOTO_PA(16), 'img/Pasoancho/1.jpeg', FOTO_PA(22), FOTO_PA(13)],
+        fotos: [PAS_EVENTS(1), PAS_EVENTS(2), PAS_EVENTS(3), PAS_EVENTS(4), PAS_EVENTS(5), PAS_EVENTS(6)],
       },
       {
         id: 'fiestas',
         titulo: 'Cumpleaños y fiestas',
         resumen: 'Quinceañeros, grados, aniversarios y más.',
-        portada: FOTO_PA(11),
+        portada: PAS_SERVICES(2),
         descripcion:
           'Cumpleaños, quinceañeros, grados, despedidas, aniversarios y reuniones familiares: música, piscina y un amplio ' +
           'salón para celebrar a lo grande.',
         espacios: ['Salón para baile', 'Piscina', 'Zona verde', 'Asador', 'Barra', 'Baños damas y caballeros'],
-        fotos: [FOTO_PA(20), FOTO_PA(1), FOTO_PA(11), FOTO_PA(21), FOTO_PA(23), FOTO_PA(17)],
+        fotos: [PAS_PARTIES(1), PAS_PARTIES(2), PAS_PARTIES(3), PAS_PARTIES(4), PAS_PARTIES(5)],
       },
     ],
   },
