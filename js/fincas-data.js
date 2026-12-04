@@ -40,7 +40,7 @@ const FINCAS = [
     nombre: NAME_F2,
     etiqueta: 'Salón de eventos campestre - Rozo. Valle del cauca',
     lema: 'Espacio diseñado para celebraciones, reuniones, eventos y mas.',
-    fondo: 'img/Pasoancho/pas-fondo.jpg',
+    fondo: 'img/inicio/fc_pas.jpg',
     posicion: 'center 60%',
     oscurecer: 0.2,
     color: '#4f8ca3',
